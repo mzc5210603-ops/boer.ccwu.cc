@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROMPTIVA · AI 绘画提示词</title>
+<meta name="description" content="结构化生成 Midjourney / Stable Diffusion 提示词，参数速查与风格灵感。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f7f6ee'/><path d='M16 5 L20 13 L28 16 L20 19 L16 27 L12 19 L4 16 L12 13 Z' fill='%2311846b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="mark">P<span class="leaf">✦</span></div>
+    <div class="hd-txt"><h1>PROMPTIVA</h1><p>AI 绘画提示词工坊 · MIDJOURNEY / SD</p></div>
+  </header>
+
+  <div class="workspace">
+    <div class="form-side">
+      <div class="group">
+        <div class="group-title"><span>01</span> 画面主体</div>
+        <label>主体描述</label>
+        <input type="text" id="fSubject" placeholder="a porcelain fox statue">
+        <label>环境场景</label>
+        <input type="text" id="fScene" placeholder="on a mossy stone pedestal in a misty forest">
+      </div>
+      <div class="group">
+        <div class="group-title"><span>02</span> 视觉风格</div>
+        <div class="chips" id="styleChips"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><span>03</span> 光线与质感</div>
+        <div class="chips" id="lightChips"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><span>04</span> 参数</div>
+        <div class="params">
+          <div><label>宽高比</label><select id="fRatio"><option>--ar 1:1</option><option>--ar 16:9</option><option>--ar 9:16</option><option>--ar 4:3</option><option>--ar 3:4</option></select></div>
+          <div><label>风格化</label><select id="fStyl"><option>--s 250</option><option>--s 100</option><option>--s 500</option><option>--s 750</option></select></div>
+          <div><label>版本</label><select id="fVer"><option>--v 6</option><option>--v 5.2</option><option>--niji 6</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-side">
+      <div class="pv-head"><span>LIVE PROMPT</span><button id="copyBtn" class="copy">复制提示词</button></div>
+      <div class="prompt-area" id="promptOut">在左侧填写内容，提示词将实时生成…</div>
+      <div class="neg-block">
+        <div class="neg-head">负面提示词 / NEGATIVE</div>
+        <div class="prompt-area neg" id="negOut">blurry, low quality, watermark, text, deformed, extra limbs</div>
+      </div>
+      <div class="tips">
+        <div class="tips-title">✦ 提示词灵感</div>
+        <div id="inspire"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
